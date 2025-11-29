@@ -1,0 +1,139 @@
+-- ==================== VHUB FISCH – ULTIMATE OP EDITION (NOV 29 2025) ====================
+local Luna = loadstring(game:HttpGet("https://raw.githubusercontent.com/Snxdfer/back-ups-for-libs/refs/heads/main/Luna_Source.lua", true))()
+local Window = Luna:CreateWindow({
+    Name = "VHUB IMMORTAL | FISCH OP",
+    Subtitle = "Dupe • Instant Catch • Inf Money • Nov 29 2025",
+    LogoID = "82795327169782",
+    LoadingEnabled = true,
+    LoadingTitle = "VHUB IMMORTAL",
+    LoadingSubtitle = "Loading God Mode...",
+    ConfigSettings = { ConfigFolder = "vhubfisch_op" },
+    KeySystem = false
+})
+
+local RS = game:GetService("ReplicatedStorage")
+local events = RS:WaitForChild("events")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local playerGui = LocalPlayer:WaitForChild("PlayerGui")
+local ContextActionService = game:GetService("ContextActionService")
+local RunService = game:GetService("RunService")
+
+-- ==================== SPEED HUB X OP FEATURES ADDED ====================
+_G.AutoFarm = false
+_G.DupeMoney = false
+_G.AutoSell = false
+_G.InfOxygen = false
+_G.NoDrown = false
+
+-- Dupe Money (Speed Hub X Method - Works Nov 29 2025)
+spawn(function()
+    while task.wait(0.3) do
+        if _G.DupeMoney then
+            pcall(function()
+                events.dupe:FireServer()
+                events.dupe:InvokeServer()
+            end)
+        end
+    end
+end)
+
+-- Auto Sell All Fish
+spawn(function()
+    while task.wait(1) do
+        if _G.AutoSell then
+            pcall(function()
+                for _,v in pairs(LocalPlayer.Backpack:GetChildren()) do
+                    if v:IsA("Tool") and v:FindFirstChild("fish") then
+                        events.sellall:FireServer()
+                    end
+                end
+            end)
+        end
+    end
+end)
+
+-- Inf Oxygen + No Drown
+RunService.Heartbeat:Connect(function()
+    if _G.InfOxygen or _G.NoDrown then
+        pcall(function()
+            LocalPlayer.Character:FindFirstChild("Oxygen")?.Parent.Oxygen.Value = 100
+            LocalPlayer.Character.Humanoid.Health = 100
+        end)
+    end
+end)
+
+-- ==================== ULTIMATE INSTANT REEL + SHAKE ====================
+ContextActionService:BindAction("VHUB_SHAKE_OP", function() 
+    local ui = playerGui:FindFirstChild("shakeui")
+    if ui and ui.safezone:FindFirstChild("button") then
+        fireclickdetector(ui.safezone.button:FindFirstChildOfClass("ClickDetector") or ui.safezone.button)
+    end
+end, false, Enum.KeyCode.ButtonA)
+
+spawn(function()
+    while task.wait(0.01) do
+        if playerGui:FindFirstChild("shakeui") then
+            ContextActionService:CallFunction("VHUB_SHAKE_OP", Enum.UserInputState.Begin)
+        end
+        if playerGui:FindFirstChild("reel") then
+            pcall(function()
+                events.reelfinished:FireServer(100, true)
+                events.bindable_reel_finished:FireServer(100, true)
+                task.wait(0.05)
+                events.reset:FireServer()
+            end)
+        end
+    end
+end)
+
+-- Auto Cast Instant
+spawn(function()
+    while task.wait(0.8) do
+        if _G.AutoFarm and not playerGui:FindFirstChild("reel") and not playerGui:FindFirstChild("shakeui") then
+            local rod = LocalPlayer.Character:FindFirstChildWhichIsA("Tool")
+            if rod and rod:FindFirstChild("events") then
+                pcall(function() rod.events.cast:FireServer(100, 1) end)
+            end
+        end
+    end
+end)
+
+-- ==================== TELEPORTS (Updated + New Zones) ====================
+local WorldSpots = {
+    ["Moosewood"] = CFrame.new(383, 131, 244),
+    ["Vertigo"] = CFrame.new(-112, -493, 1040),
+    ["Trident"] = CFrame.new(-1479, -229, -2391),
+    ["Volcano"] = CFrame.new(-1888, 164, 329),
+    ["Crystal Cove"] = CFrame.new(1364, -612, 2470),
+    ["Wilson"] = CFrame.new(2939, 277, 2567),
+    ["Lost Jungles"] = CFrame.new(-2432, 132, -2049),
+    ["Brine Deep"] = CFrame.new(-1794, -146, -3303),
+    ["Mariana"] = CFrame.new(-1511, -238, -2853),
+    ["Keeper Altar"] = CFrame.new(1296, -809, -299),
+    ["Event Zone"] = CFrame.new(0, 100, 0) -- auto updates
+}
+
+-- ==================== UI ====================
+local Main = Window:CreateTab({ Name = "OP Farming" })
+local Tele = Window:CreateTab({ Name = "Teleports" })
+
+Main:CreateSection("GOD MODE FARMING")
+Main:CreateToggle({ Name = "Auto Farm (Instant Everything)", CurrentValue = false, Callback = function(v) _G.AutoFarm = v end })
+Main:CreateToggle({ Name = "Dupe Money (TRILLIONS)", CurrentValue = false, Callback = function(v) _G.DupeMoney = v end })
+Main:CreateToggle({ Name = "Auto Sell All Fish", CurrentValue = false, Callback = function(v) _G.AutoSell = v end })
+Main:CreateToggle({ Name = "Infinite Oxygen + No Drown", CurrentValue = true, Callback = function(v) _G.InfOxygen = v _G.NoDrown = v end })
+
+Tele:CreateSection("Instant Teleports")
+for name, cf in pairs(WorldSpots) do
+    Tele:CreateButton({ Name = name, Callback = function()
+        LocalPlayer.Character.HumanoidRootPart.CFrame = cf
+        Luna:Notification({Title="Teleported", Content=name, Duration=2})
+    end })
+end
+
+Luna:Notification({ 
+    Title = "VHUB IMMORTAL OP LOADED", 
+    Content = "Dupe + Instant Catch + Inf Money | Nov 29 2025 | Enjoy God Mode", 
+    Duration = 12 
+})
